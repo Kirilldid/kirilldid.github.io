@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кирилл Диденко — Продюсер образовательных проектов / Project Manager (EdTech)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      --bg-primary: #f4f6f9;
+      --bg-secondary: #ffffff;
+      --text-primary: #1a2634;
+      --text-secondary: #556677;
+      --accent-color: #3a7bd5;
+      --border-color: #e2e8f0;
+      --soft-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      max-width: 950px;
+      width: 100%;
+      background-color: var(--bg-secondary);
+      padding: 2rem 3rem;
+      border-radius: 20px;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .avatar-container { display: flex; justify-content: center; }
+
+    .avatar {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-color);
+      box-shadow: 0 10px 30px rgba(58, 123, 213, 0.2);
+    }
+
+    .header-content { display: flex; flex-direction: column; gap: 1rem; }
+
+    .name-title h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .name-title .job-title { font-size: 1.1rem; color: var(--text-secondary); font-weight: 500; }
+
+    .contact { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .contact a {
+      display: flex;
+      align-items: center;
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+      gap: 0.75rem;
+      font-size: 1rem;
+      transition: opacity .2s ease;
+    }
+
+    .contact a:hover { opacity: 0.75; }
+
+    .contact-icon { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
+
+    section h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    section p, section ul { margin-bottom: 1rem; }
+
+    ul { list-style-position: outside; padding-left: 1.5rem; }
+
+    li { margin-bottom: 0.4rem; }
+
+    .job { margin-bottom: 1.25rem; }
+    .job:last-child { margin-bottom: 0; }
+    .job-title { font-weight: 600; color: var(--text-primary); font-size: 1.05rem; }
+    .job-meta { color: var(--text-secondary); font-style: italic; font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .skills-grid div {
+      background-color: var(--bg-primary);
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric-card {
+      background-color: var(--bg-primary);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      display: block;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    @media screen and (max-width: 768px) {
+      .container { padding: 2rem 1.5rem; }
+      .header { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+      .name-title { text-align: center; }
+      .contact { align-items: center; }
+      .avatar { width: 250px; height: 250px; }
+      .header-content { align-items: center; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; display: block; }
+      .container { box-shadow: none; border-radius: 0; max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="avatar-container">
+        <img src="../it_project_manager/avatar.jpg" alt="Кирилл Диденко" class="avatar" />
+      </div>
+      <div class="header-content">
+        <div class="name-title">
+          <h1>Кирилл Диденко</h1>
+          <div class="job-title">Продюсер образовательных проектов / Project Manager (EdTech)</div>
+        </div>
+        <div class="contact">
+          <a href="mailto:kirilldid@gmail.com">
+            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+            kirilldid@gmail.com
+          </a>
+          <a href="https://t.me/kirilldid">
+            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.772 8.885c-.129.646-.493.805-1 .5l-2.872-2.211-1.276 1.272c-.14.141-.258.262-.53.262l.19-2.69 4.892-4.418c.213-.19-.047-.295-.333-.105l-6.055 3.853-2.616-.817c-.643-.203-.657-.643.136-.953l10.193-3.925c.476-.171.913.119.753.963z"/></svg>
+            @kirilldid
+          </a>
+          <a href="https://github.com/Kirilldid">
+            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.62-2.8 5.64-5.48 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            github.com/Kirilldid
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>О себе</h2>
+      <p>
+        6+ лет в EdTech: выстраиваю вебинарные направления и конверсионные воронки с нуля (Хекслет, Психодемия, Симулейтив, SkillFactory). Перевожу хаос и креативные идеи в управляемые роадмапы, чек-листы, регламенты и прозрачные сроки. Работаю со спикерами и экспертами, выстраиваю кросс-функциональные команды, контролирую готовность к запуску и SLA. Технически подкован: Bizon365, amoCRM/GetCourse, Telegram-боты, UTM-сверка, сквозная проверка лендинг → CRM → продажи, HTML/CSS, AI-инструменты.
+      </p>
+      <p>
+        Ищу роль Продюсера образовательных проектов / Project Manager в EdTech или контент-продакшене. Удалённо, Тбилиси (GMT+4). Готов быть «играющим тренером»: в условиях неопределённости и высоких скоростей, работать руками, отвечать за результат запусков целиком.
+      </p>
+    </section>
+
+    <section>
+      <h2>Ключевые показатели</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-value">150+</span>
+          <span class="metric-label">спродюсировано вебинаров</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">800k–1m ₽</span>
+          <span class="metric-label">сетка мероприятий / мес</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">150–450%</span>
+          <span class="metric-label">ROMI на запусках</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">40–45%</span>
+          <span class="metric-label">доходимость на мероприятиях</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">4–5% → 13–15%</span>
+          <span class="metric-label">конверсия участник → заявка</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Опыт работы</h2>
+
+      <div class="job">
+        <div class="job-title">Project Manager запусков / фриланс</div>
+        <div class="job-meta">Хекслет — Remote · Февраль 2024 — настоящее время</div>
+        <ul>
+          <li>Веду кросс-функциональную команду: дизайн, копирайтинг, CRM, разработка, платный трафик, спикеры/эксперты</li>
+          <li>Поддерживаю мастер-календарь релизов и сетку мероприятий 800k–1m ₽/мес</li>
+          <li>Контролирую готовность к запуску, SLA, дедлайны и ответственных (матрица RACI)</li>
+          <li>Вывожу на рынок новые продукты с нуля: 2 новых мини-курса, промо-запуск — 100+ продаж за первые сутки</li>
+          <li>Поднимаю конверсию «участник → заявка» с 4–5% до 13–15%, доходимость 40–45% через CRM-триггеры в Telegram</li>
+          <li>Веду сквозную проверку связок лендинг → UTM → бот/рассылка → вебинарная комната → CRM → отдел продаж</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-title">Продюсер вебинаров и автоворонок</div>
+        <div class="job-meta">Симулейтив — Remote · Сентябрь 2025 — Февраль 2026</div>
+        <ul>
+          <li>Владел конвейером из 5–7 запусков в месяц: планирование, распределение задач между тремя командами, отслеживание зависимостей, аналитика после релиза</li>
+          <li>Проектировалrepeatable-процесс перевода живых запусков в автовебинары: документировал шаги, шаблоны и чек-листы, чтобы команда могла работать без меня</li>
+          <li>Координировал контент, дизайн и технические ресурсы на едином таймлайне, включая миграцию платформы с кастомным рендерингом</li>
+          <li>Построил систему сквозной аналитики UTM-меток, промокодов и передачи лидов — исключил потерю данных между системами</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-title">Продюсер вебинаров</div>
+        <div class="job-meta">Психодемия — Remote · Июль 2023 — Апрель 2024</div>
+        <ul>
+          <li>Построил систему сборки мероприятий с нуля: планирование → концепция → распределение задач (CRM, SMM, дизайн, тех. настройка, работа со спикером, презентация, проведение, пост-анализ, передача в аналитику)</li>
+          <li>Основной контакт для авторов и спикеров: синхронизация форматов, таймингов и правок по эфирам</li>
+          <li>Иницировал и координировал интеграцию платформы вебинаров с amoCRM — чистая передача лидов и точная отчётность</li>
+          <li>Запустил новый формат программы, принесший 1.4–1.8 млн ₽ выручки</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-title">Продюсер вебинаров</div>
+        <div class="job-meta">Хекслет & Норм Агентство — Remote · Июль 2021 — Июль 2023 / Апрель 2024 — Июнь 2025</div>
+        <ul>
+          <li>Поставил на поток конвейер до 6 мероприятий в месяц со стабильной выручкой 700–800k ₽/мес</li>
+          <li>Цифровизировал playbooks доставки и составил чек-листы готовности к техническому запуску и к оформлению дизайна/копирайтинга</li>
+          <li>Повысил конверсию «участник → заявка» с 4–5% до 13–15% за счёт перестройки контента и клиентского пути</li>
+          <li>Вёл TG-сообщество из 2000+ участников и координировал партнёрские проекты со сторонними компаниями</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-title">Куратор онлайн-курсов</div>
+        <div class="job-meta">SkillFactory & Skillbox — Remote · Март 2019 — Сентябрь 2021</div>
+        <ul>
+          <li>Вёл студенческие когорты: онбординг, сбор обратной связи, постоянное улучшение пользовательского пути</li>
+          <li>Участвовал в найме и координации менторов, составил технические руководства и инструкции по эксплуатации</li>
+          <li>Провел 150+ часов прямого эфира, оперативно решал эскалации в трансляциях и grupowych чатах</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Навыки</h2>
+      <div class="skills-grid">
+        <div>Продюсирование образовательных проектов</div>
+        <div>Управление запусками и воронками</div>
+        <div>Кросс-функциональная координация</div>
+        <div>CRM: amoCRM, GetCourse, Bizon365</div>
+        <div>Telegram-боты и CRM-триггеры</div>
+        <div>UTM-сверка и сквозная аналитика</div>
+        <div>Конверсионные офферные страницы</div>
+        <div>Работа со спикерами и экспертами</div>
+        <div>HTML / CSS</div>
+        <div>AI-инструменты в продакшене</div>
+        <div>Google Sheets (продвинутый)</div>
+        <div>Jira / Trello / Notion</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Образование</h2>
+      <ul>
+        <li><strong>РГСУ</strong> — Факультет информационных технологий, Бизнес-информатика (неоконченное высшее), 2014</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Дополнительно</h2>
+      <ul>
+        <li><strong>Локация:</strong> Тбилиси, Грузия (GMT+4) — полностью удалённо, гибкий график</li>
+        <li><strong>Языки:</strong> Русский (родной), английский B1–B2 (уверенная письменная коммуникация и документация)</li>
+        <li><strong>Оформление:</strong> ГПХ / самозанятость / ИП, contractor</li>
+        <li><strong>Готовность:</strong> быстрый старт, проект / парт-тайм / полный день</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
