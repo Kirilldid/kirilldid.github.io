@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Химия 8–9 класс — годовой курс на выбор класса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fafafa;--fg:#0a0a0a;--accent:#ff2200;--dim:#5a5a5a;--border:3px solid #0a0a0a}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Space Mono',monospace;background:var(--bg);color:var(--fg);overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .acc{color:var(--accent)}
+  .topbar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:var(--border)}
+  .topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.15em}
+  .switcher{display:inline-flex;border:var(--border);background:var(--bg)}
+  .switcher a{text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:10px 16px;color:var(--fg)}
+  .switcher a.active{background:var(--fg);color:var(--bg)}
+  .topbar-note{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+  .btn{display:inline-block;padding:16px 28px;border:var(--border);font-family:inherit;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--fg);background:transparent;cursor:pointer;transition:all .15s;text-align:center}
+  .btn:hover{background:var(--fg);color:var(--bg)}
+  .btn-fill{background:var(--fg);color:var(--bg)}
+  .btn-fill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-red{background:var(--accent);color:#fff}
+  .btn-red:hover{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+  .text-link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .hero{padding:72px 0 80px;border-bottom:var(--border);position:relative;overflow:hidden}
+  .hero::after{content:'ХИМИЯ';position:absolute;bottom:24px;right:16px;font-size:clamp(72px,13vw,180px);font-weight:700;color:transparent;-webkit-text-stroke:2px var(--fg);line-height:.85;pointer-events:none;opacity:.55}
+  .hero-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:start;position:relative;z-index:1}
+  .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:22px;font-weight:700}
+  h1{font-size:clamp(40px,5.2vw,72px);font-weight:700;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+  .hero h1{font-size:clamp(34px,3.4vw,46px)}
+  .hero-lead{font-size:16px;color:var(--dim);margin-top:26px;line-height:1.65;max-width:520px}
+  .grade-switch{display:inline-flex;border:var(--border);margin-top:26px;background:var(--bg)}
+  .grade-btn{padding:12px 22px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;color:var(--fg)}
+  .grade-btn.active{background:var(--accent);color:#fff}
+  .grade-note{font-size:13px;color:var(--dim);margin-top:12px;line-height:1.5}
+  .price-row{margin-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .price-big{font-size:clamp(36px,4vw,54px);font-weight:700;line-height:1}
+  .price-note{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+  .hero-cta{margin-top:30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .hero-video{border:var(--border);background:#0a0a0a}
+  .hero-video video{width:100%;display:block;aspect-ratio:16/9;background:#0a0a0a}
+  .price-panel{border:var(--border);background:var(--bg);padding:36px 32px}
+  .price-panel .price-big{font-size:clamp(44px,5vw,68px)}
+  .price-panel .price-note{display:block;margin-top:14px;font-size:15px;line-height:1.55;text-transform:none;letter-spacing:0}
+  .price-panel .btn{display:block;margin-top:28px;width:100%}
+  .video-caption{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-top:12px}
+  section{padding:76px 0;border-bottom:var(--border)}
+  .sec-label{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:16px;font-weight:700}
+  h2{font-size:clamp(30px,4.6vw,56px);font-weight:700;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:20px;max-width:900px}
+  .lead{font-size:16px;color:var(--dim);line-height:1.65;max-width:65ch}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px}
+  .bcard{padding:30px 24px;border:var(--border);margin:-1.5px;background:var(--bg)}
+  .bnum{font-size:44px;font-weight:700;color:var(--accent);line-height:1;margin-bottom:16px}
+  .bcard h3{font-size:18px;margin-bottom:12px;line-height:1.3;text-transform:uppercase}
+  .bcard p{font-size:14px;color:var(--dim);line-height:1.6}
+  .split{display:grid;grid-template-columns:45fr 55fr;gap:44px;align-items:start}
+  .split-40{display:grid;grid-template-columns:40fr 60fr;gap:44px;align-items:start}
+  .steps-list{margin-top:30px;list-style:none}
+  .steps-list li{display:flex;gap:18px;padding:18px 0;border-bottom:2px solid var(--fg)}
+  .steps-list .sn{font-size:28px;font-weight:700;color:var(--accent);line-height:1;flex:none}
+  .steps-list b{display:block;font-size:16px;text-transform:uppercase;margin-bottom:6px}
+  .steps-list span{font-size:14px;color:var(--dim);line-height:1.55}
+  .placeholder{border:var(--border);background:repeating-linear-gradient(45deg,#ececec 0 12px,#fafafa 12px 24px);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;min-height:220px}
+  .placeholder span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;background:var(--bg);border:2px solid var(--fg);padding:10px 14px;line-height:1.5}
+  .section-link{margin-top:26px}
+  .note-line{margin-top:26px;font-size:15px;line-height:1.6;max-width:75ch}
+  .note-strip{margin-top:26px;border:var(--border);padding:20px 24px;font-size:15px;line-height:1.6;background:var(--bg)}
+  .under-btn{margin-top:28px;display:flex;justify-content:flex-end}
+  .plain-list{list-style:none;margin-top:24px}
+  .plain-list li{padding:13px 0;border-bottom:2px solid var(--fg);font-size:15px;line-height:1.5}
+  .plain-list li::before{content:'→ ';color:var(--accent);font-weight:700}
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:var(--border)}
+  .tl-cell{padding:26px 24px;border:var(--border);margin:-1.5px;background:var(--bg)}
+  .tl-date{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:6px 10px;margin-bottom:16px}
+  .tl-cell h3{font-size:17px;text-transform:uppercase;margin-bottom:10px;line-height:1.3}
+  .tl-cell p{font-size:14px;color:var(--dim);line-height:1.6}
+  .two-panels{display:grid;grid-template-columns:1fr 1fr;margin-top:40px}
+  .panel{border:var(--border);margin:-1.5px;padding:30px 26px;background:var(--bg)}
+  .panel h3{font-size:18px;text-transform:uppercase;margin-bottom:16px}
+  .panel .placeholder{margin-bottom:18px;min-height:150px}
+  .included-box{border:var(--border);padding:8px 26px 18px;background:var(--bg)}
+  .included-box li{border-bottom:1px solid #bbb}
+  .included-box li:last-child{border-bottom:0}
+  .task-widget{border:var(--border);padding:28px;background:var(--bg)}
+  .task-meta{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}
+  .task-q{font-size:20px;line-height:1.45;margin-bottom:20px;font-weight:700}
+  .options{display:grid;gap:10px}
+  .opt{text-align:left;padding:14px 16px;border:2px solid var(--fg);background:var(--bg);font:inherit;font-size:15px;color:var(--fg);cursor:pointer}
+  .opt:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+  .opt.right{background:var(--fg);color:var(--bg)}
+  .opt.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+  .field{width:100%;padding:14px 16px;border:2px solid var(--fg);font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border-radius:0}
+  .field:focus{outline:3px solid var(--accent);outline-offset:0}
+  .field.right{border-color:var(--fg);background:#e7e7e7}
+  .field.wrong{border-color:var(--accent);background:#ffe9e5}
+  .check-row{margin-top:14px}
+  .btn-small{padding:12px 22px;font-size:13px}
+  .match-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+  .blanks-row{display:flex;gap:12px;flex-wrap:wrap}
+  .blanks-row .field{width:150px}
+  .blanks-row label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:6px}
+  .feedback{margin-top:16px;min-height:24px;font-size:15px;line-height:1.55}
+  .feedback.ok{font-weight:700}
+  .feedback.bad{color:var(--accent);font-weight:700}
+  .task-foot{margin-top:20px;display:flex;justify-content:flex-end}
+  .final-panel{background:var(--fg);color:var(--bg);border:var(--border);padding:44px 36px}
+  .final-panel .grade-switch{background:transparent;border-color:var(--bg);margin:0 0 28px}
+  .final-panel .grade-btn{color:var(--bg)}
+  .final-panel .grade-btn.active{background:var(--accent);color:#fff}
+  .final-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:center}
+  .final-panel h2{color:var(--bg);margin-bottom:14px}
+  .final-sub{color:#c9c9c9;line-height:1.65;max-width:55ch}
+  .final-points{margin-top:20px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;line-height:1.7;color:var(--bg)}
+  .final-side{text-align:left}
+  .final-side .price-big{color:var(--bg);display:block;margin-bottom:20px}
+  .faq details{border-bottom:var(--border)}
+  .faq details:first-of-type{border-top:var(--border)}
+  .faq summary{cursor:pointer;font-size:17px;font-weight:700;padding:22px 4px;list-style:none;text-transform:uppercase;line-height:1.4}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .qn{color:var(--accent);margin-right:12px}
+  .faq details p{padding:0 4px 24px;color:var(--dim);line-height:1.65;max-width:75ch;font-size:15px}
+  footer{padding:26px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+  .modal-overlay{position:fixed;inset:0;background:rgba(10,10,10,.65);display:none;align-items:center;justify-content:center;padding:24px;z-index:200}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--bg);border:var(--border);box-shadow:10px 10px 0 #0a0a0a;padding:40px 36px;max-width:480px;width:100%;text-align:center}
+  .modal h3{font-size:26px;text-transform:uppercase;margin-bottom:14px}
+  .modal p{color:var(--dim);line-height:1.6}
+  .modal .btn{margin-top:24px}
+  .hub-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:44px}
+  .hub-card{border:var(--border);margin:-1.5px;padding:28px;background:var(--bg)}
+  .hub-card video{width:100%;display:block;aspect-ratio:16/9;background:#0a0a0a;border:var(--border)}
+  .hub-card h3{font-size:22px;text-transform:uppercase;line-height:1.25;margin:18px 0 10px}
+  .hub-card p{color:var(--dim);font-size:14px;line-height:1.6}
+  .hub-price{margin:18px 0 22px;font-weight:700;font-size:17px}
+  .hub-card .btn{width:100%}
+  .hub-note{border:var(--border);margin-top:28px;padding:22px 26px;line-height:1.65;font-size:15px}
+  @media(max-width:860px){
+    .hero-grid,.split,.split-40,.grid3,.grid4,.timeline,.two-panels,.hub-grid,.final-grid,.match-row{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .hero{padding:48px 0 64px}
+    .hero::after{display:none}
+    .under-btn{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Годовой курс · Химия · 8–9 класс</p>
+      <h1 id="hero-title">Химия без паники<br><span class="acc">Вся программа 8 класса</span><br>По 20–30 минут в день</h1>
+      <p class="hero-lead" id="hero-lead">Видеоуроки по темам школьного года, задания с проверкой сразу и план на неделю. Ребёнок занимается дома в любое удобное время. Вы каждую неделю видите закрытые темы в отчёте родителю.</p>
+      <div class="grade-switch" role="group" aria-label="Выберите класс">
+      <button type="button" class="grade-btn active" data-grade="8" aria-pressed="true">8 класс</button>
+      <button type="button" class="grade-btn" data-grade="9" aria-pressed="false">9 класс</button>
+    </div>
+      <p class="grade-note">Один доступ — один класс на год. Классы 8 и 9 вместе в этот доступ не входят.</p>
+      <p style="margin-top:24px"><a class="text-link" href="#program">Смотреть программу</a></p>
+    </div>
+    <div class="price-panel">
+      <span class="price-big">14 900 ₽</span>
+      <span class="price-note">за один выбранный класс · доступ на год</span>
+      <a class="btn btn-fill" href="#final">Оформить доступ за 14 900 ₽</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">01 · Кому подойдёт</p>
+    <h2>Если знакомо хотя бы одна ситуация</h2>
+    <p class="lead">Химия идёт параллельно школе. Курс повторяет темы текущего класса короткими заходами дома.</p>
+    <div class="grid3"><div class="bcard"><div class="bnum">01</div><h3>Химия только началась</h3><p>Ребёнок в 8 классе. Формулы, моль и валентность пока даются тяжело, дома тема повторяется с трудом.</p></div><div class="bcard"><div class="bnum">02</div><h3>Пробелы копятся от темы к теме</h3><p>В школе тему объяснили один раз. Дома повторить её целиком сложно, и следующая тема опирается на пропущенную.</p></div><div class="bcard"><div class="bnum">03</div><h3>Впереди 9 класс и ОГЭ</h3><p>В 9 классе нужны классы веществ и расчёты по уравнениям. База 8 класса помогает идти дальше увереннее.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="sec-label">02 · Первый шаг</p>
+      <h2>Первый шаг за 5–7 минут</h2>
+      <p class="lead">После оплаты ребёнок открывает один рекомендованный урок вверху ленты. Короткое видео и одно задание дают быстрый старт. Дальше по маршруту идёт диагностика, и она помогает выбрать следующую тему.</p>
+      <ul class="steps-list"><li><span class="sn">01</span><div><b>Открыть первый урок</b><span>Рекомендованный урок ждёт вверху ленты.</span></div></li><li><span class="sn">02</span><div><b>Посмотреть короткое объяснение</b><span>Видео на 5–9 минут по одной идее темы.</span></div></li><li><span class="sn">03</span><div><b>Сделать задание сразу</b><span>Ответ проверяется автоматически, объяснение ошибки появляется под заданием.</span></div></li></ul>
+      <p class="section-link"><a class="text-link" href="#program">Смотреть программу</a></p>
+    </div>
+    <div><div class="placeholder" style="aspect-ratio:4 / 3"><span>Placeholder<br>карточка первого урока с кнопкой «Начать»</span></div></div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <p class="sec-label">03 · Программа</p>
+    <h2 id="program-title">Программа 8 класса: от первых понятий до растворов</h2>
+    <div class="grade-switch" role="group" aria-label="Выберите класс">
+      <button type="button" class="grade-btn active" data-grade="8" aria-pressed="true">8 класс</button>
+      <button type="button" class="grade-btn" data-grade="9" aria-pressed="false">9 класс</button>
+    </div>
+    <p class="lead" style="margin-top:22px">Темы идут по году выбранного класса. Переключатель выше повторяет выбор из начала страницы: меняется программа, цена остаётся 14 900 ₽ за один класс на год.</p>
+    <div id="steps-8"><div class="grid4"><div class="bcard"><div class="bnum">01</div><h3>Первоначальные понятия</h3><p>Вещества, смеси, формулы, валентность и относительная молекулярная масса.</p></div><div class="bcard"><div class="bnum">02</div><h3>Количество вещества</h3><p>Моль, молярная масса и расчёты по ним.</p></div><div class="bcard"><div class="bnum">03</div><h3>Строение атома и связи</h3><p>Электронные слои, периодический закон, типы связей и типы реакций.</p></div><div class="bcard"><div class="bnum">04</div><h3>Кислород, водород и растворы</h3><p>Классы веществ, уравнения реакций и расчёты по растворам.</p></div></div></div>
+    <div id="steps-9" hidden><div class="grid4"><div class="bcard"><div class="bnum">01</div><h3>Неметаллы</h3><p>Кислород, галогены, сера, азот и фосфор: свойства и соединения.</p></div><div class="bcard"><div class="bnum">02</div><h3>Металлы</h3><p>Свойства металлов и их соединений.</p></div><div class="bcard"><div class="bnum">03</div><h3>Классы веществ</h3><p>Оксиды, основания, кислоты и соли в реакциях.</p></div><div class="bcard"><div class="bnum">04</div><h3>Расчёты и задания ОГЭ</h3><p>Уравнения, диссоциация, ионный обмен, ОВР и цепочки превращений.</p></div></div></div>
+    <p class="note-line">Входная диагностика показывает стартовую точку. В конце года ученик проходит выходную диагностику по темам выбранного класса.</p>
+    <p class="under-btn"><a class="btn btn-fill" href="#final" id="program-cta">Оформить 8 класс за 14 900 ₽</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">04 · Один заход</p>
+    <h2>Видео на 5–9 минут — и задание сразу</h2>
+    <p class="lead">Ученик выбирает время сам: после школы, вечером или на выходных. Заход складывается из короткого видео, практики по теме и конспекта. Сложную тему можно открыть ещё раз в любой день доступа.</p>
+    <div class="grid3"><div class="bcard"><div class="bnum">01</div><h3>Смотреть</h3><p>Короткое видео объясняет одну идею темы. Длинные объяснения нарезаны на блоки по 5–9 минут.</p></div><div class="bcard"><div class="bnum">02</div><h3>Сделать</h3><p>Задания по теме проверяются автоматически. Подсказка и объяснение помогают разобрать ошибку сразу.</p></div><div class="bcard"><div class="bnum">03</div><h3>Закрепить</h3><p>Конспект по теме сохраняется в PDF. Тема остаётся в списке пройденных и попадает в отчёт родителю.</p></div></div>
+    <p class="section-link"><a class="text-link" href="#try">Ниже — пример такого задания из тренажёра</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="sec-label">05 · План на неделю</p>
+      <h2>План на неделю без жёсткого расписания</h2>
+      <p class="lead">В личном кабинете ученик видит ближайшую тему и длительность захода. День недели выбирает сам. Напоминание называет конкретный следующий урок, поэтому открывать курс проще.</p>
+      <ul class="plain-list"><li>Листать весь год и выбирать тему самому не нужно.</li><li>Короткий заход в любой день: 20–30 минут вечером, после школы или на выходных.</li><li>Пропущенная неделя ничего не ломает: закрытые темы сохраняются, план покажет следующий урок на следующем заходе.</li></ul>
+    </div>
+    <div><div class="placeholder" style="aspect-ratio:4 / 3"><span>Placeholder<br>карточка плана на неделю со следующим уроком</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="sec-label">06 · Отчёт родителю</p>
+      <h2>Отчёт родителю каждую неделю</h2>
+      <p class="lead">Раз в неделю родитель получает письмо о занятиях ребёнка. В сводке видны сделанные уроки, затраченное время и закрытая тема. Такой отчёт даёт повод похвалить ученика и спокойно напомнить о следующем уроке.</p>
+      <ul class="plain-list"><li>Сколько уроков сделано за неделю</li><li>Сколько минут потрачено на занятия</li><li>Какая тема закрыта</li><li>Какой урок следующий по плану</li></ul>
+      <p class="note-line">Отчёт приходит родителю на почту. Доступ к курсу открывается в аккаунте ученика в семейной группе.</p>
+    </div>
+    <div><div class="placeholder" style="aspect-ratio:4 / 5"><span>Placeholder<br>письмо-отчёт родителю</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="sec-label">07 · Что входит и цена</p>
+      <h2>14 900 ₽ за год в одном классе</h2>
+      <p class="lead">Один платёж даёт доступ на год к программе выбранного класса. Оплата каждого урока отдельно не нужна, время занятий ученик выбирает сам.</p>
+      <div class="price-row"><span class="price-big">14 900 ₽</span><span class="price-note">за один класс на год</span></div>
+      <p style="margin-top:28px"><a class="btn btn-fill" href="#final">Оформить доступ за 14 900 ₽</a></p>
+    </div>
+    <div class="included-box">
+      <ul class="plain-list" style="margin-top:6px">
+        <li id="included-program">Программа 8 класса: весь школьный год по темам курса</li>
+        <li>Входная и выходная диагностика по выбранному классу</li>
+        <li>Видеоуроки по 5–9 минут</li>
+        <li>Задания с автоматической проверкой после видео</li>
+        <li>Конспекты по темам в PDF</li>
+        <li>План на неделю и напоминание со следующим уроком</li>
+        <li>Отчёт родителю раз в неделю</li>
+        <li>Доступ на год в аккаунте ученика</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap split-40">
+    <div>
+      <p class="sec-label">08 · Тренажёр</p>
+      <h2>Попробовать сейчас: одно задание</h2>
+      <p class="lead">В тренажёре — 10 заданий разных форматов: выбор ответа, ввод числа, формула, соответствие, коэффициенты уравнения, класс вещества и другие. Ответ проверяется сразу, объяснение появляется под заданием. Кнопка «Новое задание» открывает следующую карточку.</p>
+      <ul class="plain-list"><li>Проверка сразу после ответа</li><li>Объяснение под заданием</li></ul>
+    </div>
+    <div>
+      <div class="task-widget">
+      <div class="task-meta" id="task-meta"></div>
+      <div class="task-q" id="task-q"></div>
+      <div id="task-area"></div>
+      <div class="feedback" id="task-feedback"></div>
+      <div class="task-foot">
+        <span id="task-counter" class="topbar-note" style="margin-right:auto;align-self:center"></span>
+        <button class="btn btn-small" id="task-next" type="button">Новое задание</button>
+      </div>
+    </div>
+      <p class="section-link"><a class="text-link" href="#final">Оформить курс после задания</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="final" style="padding-top:0;border-bottom:0">
+  <div class="wrap" style="padding-top:76px">
+    <div class="final-panel">
+      <div class="grade-switch" role="group" aria-label="Выберите класс">
+      <button type="button" class="grade-btn active" data-grade="8" aria-pressed="true">8 класс</button>
+      <button type="button" class="grade-btn" data-grade="9" aria-pressed="false">9 класс</button>
+    </div>
+      <div class="final-grid">
+        <div>
+          <p class="sec-label">09 · Доступ на год</p>
+          <h2>Год химии за 14 900 ₽</h2>
+          <p class="final-sub" id="final-sub">Доступ на год к программе 8 класса. Классы 8 и 9 вместе в один доступ не входят.</p>
+          <p class="final-points">Видеоуроки по 5–9 минут · Задания с проверкой сразу · Отчёт родителю каждую неделю</p>
+        </div>
+        <div class="final-side">
+          <span class="price-big">14 900 ₽</span>
+          <a class="btn btn-red" href="#" data-buy>Оформить доступ за 14 900 ₽</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <p class="sec-label">10 · Вопросы</p>
+    <h2>Частые вопросы</h2>
+    <details><summary><span class="qn">01</span>Это доступ сразу к 8 и 9 классам?</summary><p>Нет. Выбирается один класс — 8 или 9. Цена 14 900 ₽ даёт год обучения именно в выбранном классе.</p></details><details><summary><span class="qn">02</span>Когда открывается доступ и куда он появляется?</summary><p>Оплачивает родитель. Доступ открывается в аккаунте ученика в семейной группе. Родитель получает письмо с короткой инструкцией, как показать ребёнку вход.</p></details><details><summary><span class="qn">03</span>Можно начать курс в середине года?</summary><p>Да. Первый шаг занимает 5–7 минут. Дальше диагностика показывает стартовую тему, и ученик идёт по программе выбранного класса.</p></details><details><summary><span class="qn">04</span>Что будет, если пропустить неделю?</summary><p>Закрытые темы сохраняются. План покажет следующий урок, и ученик продолжит с него в удобный день.</p></details><details><summary><span class="qn">05</span>Можно пересматривать видеоуроки?</summary><p>Да, в течение всего года доступа. Сложную тему можно открыть ещё раз и снова сделать задания по ней.</p></details><details><summary><span class="qn">06</span>Кто проверяет задания?</summary><p>Задания после видео проверяются автоматически. Под заданием появляется подсказка и объяснение, поэтому разобрать ошибку можно сразу.</p></details><details><summary><span class="qn">07</span>Как родитель узнаёт о прогрессе?</summary><p>Раз в неделю приходит письмо: сколько уроков сделано, сколько минут потрачено и какая тема закрыта. В письме также виден следующий урок по плану.</p></details>
+  </div>
+</section>
+
+<footer class="wrap"><span>Skysmart · Годовой курс «Химия 8–9 класс»</span><span>Демонстрационная версия</span></footer>
+
+<div class="modal-overlay" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
+  <div class="modal">
+    <h3 id="pay-modal-title">Оплата курса</h3>
+    <p id="modal-course">Выбран класс: 8 · год химии за 14 900 ₽</p>
+    <p style="margin-top:10px">Здесь должен быть редирект на оплату.</p>
+    <button class="btn btn-small btn-fill" id="pay-modal-close" type="button">Понятно</button>
+  </div>
+</div>
+<script>
+  const TASKS = [{"formatLabel": "выбор ответа", "type": "quiz", "q": "Сколько атомов водорода в молекуле воды H₂O?", "options": ["1", "2", "3", "4"], "answer": 1, "explain": "Индекс 2 у водорода означает два атома."}, {"formatLabel": "расчёт, ввод числа", "type": "numeric", "q": "Чему равна молярная масса воды (г/моль)? Введите только число.", "answer": 18, "unit": "г/моль", "placeholder": "Например, 18", "explain": "H₂O: 1×2 + 16 = 18."}, {"formatLabel": "формула, ввод текста", "type": "text", "q": "Напишите формулу поваренной соли. Используйте латинские буквы, например NaCl.", "answer": "NaCl", "answers": ["NaCl"], "placeholder": "NaCl", "explain": "Натрий — Na, хлор — Cl, индексов нет."}, {"formatLabel": "класс вещества", "type": "select", "q": "К какому классу относится серная кислота H₂SO₄?", "options": ["Оксиды", "Основания", "Кислоты", "Соли"], "answer": 2, "explain": "Это кислота: в составе водород и кислотный остаток."}, {"formatLabel": "коэффициенты уравнения", "type": "blanks", "q": "Вставьте коэффициенты в уравнение: __H₂ + __O₂ → 2H₂O. Введите коэффициенты перед водородом и кислородом.", "blanks": [2, 1], "explain": "Перед 2H₂O нужно 2 водорода и 1 кислород."}, {"formatLabel": "соответствие", "type": "match", "q": "Сопоставьте вещество и его формулу.", "pairs": [["Вода", "H₂O"], ["Поваренная соль", "NaCl"], ["Кислород", "O₂"]], "options": ["O₂", "H₂O", "NaCl"], "explain": "Вода — H₂O, соль — NaCl, кислород — O₂."}, {"formatLabel": "верно или неверно", "type": "quiz", "q": "Верно ли утверждение: «Все металлы при обычных условиях твёрдые»?", "options": ["Верно", "Неверно"], "answer": 1, "explain": "Ртуть при обычных условиях жидкая."}, {"formatLabel": "расчёт, ввод числа", "type": "numeric", "q": "Сколько моль составляют 36 г воды, если молярная масса воды равна 18 г/моль?", "answer": 2, "unit": "моль", "placeholder": "Например, 2", "explain": "36 г ÷ 18 г/моль = 2 моль."}, {"formatLabel": "выбор ответа", "type": "quiz", "q": "Сколько протонов в ядре атома натрия?", "options": ["9", "11", "23", "13"], "answer": 1, "explain": "Порядковый номер натрия — 11, это и есть число протонов."}, {"formatLabel": "класс вещества", "type": "select", "q": "К какому классу относится гидроксид натрия NaOH?", "options": ["Кислоты", "Основания", "Соли", "Оксиды"], "answer": 1, "explain": "NaOH — основание, или щёлочь."}];
+  let currentTask = -1, shownCount = 0;
+  function normalizeText(v){return String(v||'').toLowerCase().replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/\s+/g,'').replace(/[,.;]/g,'');}
+  function setFeedback(text,ok){const fb=document.getElementById('task-feedback');fb.textContent=text;fb.className='feedback '+(ok===true?'ok':ok===false?'bad':'');}
+  function lockArea(){document.querySelectorAll('#task-area button,#task-area input,#task-area select').forEach(el=>el.disabled=true);}
+  function finish(correct,correctText,explain){lockArea();if(correct)setFeedback('Верно. '+(explain||''),true);else setFeedback('Пока не совсем. Правильный ответ: '+correctText+'. '+(explain||''),false);}
+  function renderTask(){
+    let next; do{next=Math.floor(Math.random()*TASKS.length);}while(next===currentTask&&TASKS.length>1);
+    currentTask=next;shownCount++;const t=TASKS[currentTask];const area=document.getElementById('task-area');
+    document.getElementById('task-q').textContent=t.q;
+    document.getElementById('task-meta').textContent='Задание '+shownCount+' · формат: '+t.formatLabel;
+    document.getElementById('task-counter').textContent='Показано заданий: '+shownCount;
+    setFeedback('',null);area.innerHTML='';
+    if(t.type==='quiz'){
+      const box=document.createElement('div');box.className='options';
+      t.options.forEach((text,i)=>{
+        const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=text;
+        b.addEventListener('click',()=>{document.querySelectorAll('#task-area .opt').forEach(x=>x.disabled=true);if(i===t.answer){b.classList.add('right');finish(true,null,t.explain);}else{b.classList.add('wrong');box.children[t.answer].classList.add('right');finish(false,t.options[t.answer],t.explain);}});
+        box.appendChild(b);
+      });area.appendChild(box);
+    }
+    if(t.type==='numeric'||t.type==='text'){
+      const input=document.createElement('input');input.type='text';input.inputMode=t.type==='numeric'?'decimal':'text';input.className='field';input.placeholder=t.placeholder||'Ваш ответ';
+      const row=document.createElement('div');row.className='check-row';
+      const btn=document.createElement('button');btn.type='button';btn.className='btn btn-small';btn.textContent='Проверить';
+      btn.addEventListener('click',()=>{
+        if(t.type==='numeric'){const val=parseFloat(String(input.value).replace(',', '.').replace(/[^0-9.\-]/g,''));const ok=!isNaN(val)&&Math.abs(val-t.answer)<0.01;input.classList.add(ok?'right':'wrong');finish(ok,t.answer+(t.unit?' '+t.unit:''),t.explain);}
+        else{const val=normalizeText(input.value);const ok=(t.answers||[t.answer]).some(a=>normalizeText(a)===val);input.classList.add(ok?'right':'wrong');finish(ok,t.answer,t.explain);}
+      });
+      input.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
+      row.appendChild(btn);area.appendChild(input);area.appendChild(row);
+    }
+    if(t.type==='select'){
+      const sel=document.createElement('select');sel.className='field';sel.innerHTML='<option value="">Выберите один вариант</option>'+t.options.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('');
+      const row=document.createElement('div');row.className='check-row';const btn=document.createElement('button');btn.type='button';btn.className='btn btn-small';btn.textContent='Проверить';
+      btn.addEventListener('click',()=>{const ok=Number(sel.value)===t.answer;sel.classList.add(ok?'right':'wrong');finish(ok,t.options[t.answer],t.explain);});
+      row.appendChild(btn);area.appendChild(sel);area.appendChild(row);
+    }
+    if(t.type==='match'){
+      const selects=[];
+      t.pairs.forEach(pair=>{
+        const row=document.createElement('div');row.className='match-row';
+        const label=document.createElement('div');label.textContent=pair[0];label.style.fontWeight='700';
+        const sel=document.createElement('select');sel.className='field';sel.innerHTML='<option value="">Выберите формулу</option>'+t.options.map(o=>'<option value="'+o+'">'+o+'</option>').join('');
+        row.appendChild(label);row.appendChild(sel);area.appendChild(row);selects.push(sel);
+      });
+      const row=document.createElement('div');row.className='check-row';const btn=document.createElement('button');btn.type='button';btn.className='btn btn-small';btn.textContent='Проверить';
+      btn.addEventListener('click',()=>{let ok=true;selects.forEach((sel,i)=>{const right=sel.value===t.pairs[i][1];if(!right)ok=false;sel.classList.add(right?'right':'wrong');});finish(ok,t.pairs.map(p=>p[0]+' — '+p[1]).join('; '),t.explain);});
+      row.appendChild(btn);area.appendChild(row);
+    }
+    if(t.type==='blanks'){
+      const row=document.createElement('div');row.className='blanks-row';const inputs=[];
+      t.blanks.forEach((_,i)=>{
+        const wrap=document.createElement('div');const lab=document.createElement('label');lab.textContent='Коэффициент '+(i+1);
+        const input=document.createElement('input');input.type='text';input.inputMode='numeric';input.className='field';input.placeholder='?';
+        wrap.appendChild(lab);wrap.appendChild(input);row.appendChild(wrap);inputs.push(input);
+      });
+      const checkRow=document.createElement('div');checkRow.className='check-row';const btn=document.createElement('button');btn.type='button';btn.className='btn btn-small';btn.textContent='Проверить';
+      btn.addEventListener('click',()=>{let ok=true;inputs.forEach((input,i)=>{const right=parseInt(input.value,10)===t.blanks[i];if(!right)ok=false;input.classList.add(right?'right':'wrong');});finish(ok,t.blanks.join(' и '),t.explain);});
+      checkRow.appendChild(btn);area.appendChild(row);area.appendChild(checkRow);
+    }
+  }
+  document.getElementById('task-next').addEventListener('click',renderTask);
+  renderTask();
+  const overlay=document.getElementById('pay-modal');
+  document.querySelectorAll('[data-buy]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();overlay.classList.add('open');}));
+  document.getElementById('pay-modal-close').addEventListener('click',()=>overlay.classList.remove('open'));
+  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('open');});
+  document.querySelectorAll('video').forEach(v=>v.addEventListener('loadedmetadata',()=>{v.currentTime=2;},{once:true}));
+
+
+  const GRADE_TEXT = {
+    '8': {
+      heroTitle: 'Химия без паники<br><span class="acc">Вся программа 8 класса</span><br>По 20–30 минут в день',
+      heroLead: 'Видеоуроки по темам школьного года, задания с проверкой сразу и план на неделю. Ребёнок занимается дома в любое удобное время. Вы каждую неделю видите закрытые темы в отчёте родителю.',
+      programTitle: 'Программа 8 класса: от первых понятий до растворов',
+      included: 'Программа 8 класса: весь школьный год по темам курса',
+      programCta: 'Оформить 8 класс за 14 900 ₽',
+      finalSub: 'Доступ на год к программе 8 класса. Классы 8 и 9 вместе в один доступ не входят.',
+      modal: 'Выбран класс: 8 · год химии за 14 900 ₽'
+    },
+    '9': {
+      heroTitle: 'Химия и база под ОГЭ<br><span class="acc">Вся программа 9 класса</span><br>По 20–30 минут в день',
+      heroLead: 'Видеоуроки по темам 9 класса, задания с проверкой сразу, расчёты по уравнениям и практика в формате ОГЭ. Ребёнок занимается дома в любое удобное время. Вы каждую неделю видите закрытые темы в отчёте родителю.',
+      programTitle: 'Программа 9 класса: классы веществ и база под ОГЭ',
+      included: 'Программа 9 класса: весь школьный год и база под ОГЭ',
+      programCta: 'Оформить 9 класс за 14 900 ₽',
+      finalSub: 'Доступ на год к программе 9 класса и базе под ОГЭ. Классы 8 и 9 вместе в один доступ не входят.',
+      modal: 'Выбран класс: 9 · год химии за 14 900 ₽'
+    }
+  };
+  function setGrade(g){
+    document.querySelectorAll('.grade-btn').forEach(b=>{const on=b.dataset.grade===g;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    const t=GRADE_TEXT[g];
+    document.getElementById('hero-title').innerHTML=t.heroTitle;
+    document.getElementById('hero-lead').textContent=t.heroLead;
+    document.getElementById('program-title').textContent=t.programTitle;
+    document.getElementById('included-program').textContent=t.included;
+    document.getElementById('program-cta').textContent=t.programCta;
+    document.getElementById('final-sub').textContent=t.finalSub;
+    document.getElementById('modal-course').textContent=t.modal;
+    document.getElementById('steps-8').hidden=g!=='8';
+    document.getElementById('steps-9').hidden=g!=='9';
+  }
+  document.querySelectorAll('.grade-btn').forEach(b=>b.addEventListener('click',()=>setGrade(b.dataset.grade)));
+  setGrade('8');
+
+</script>
+</body>
+</html>

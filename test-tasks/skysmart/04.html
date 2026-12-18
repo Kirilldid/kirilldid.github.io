@@ -1,23 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Задание 4 — Презентация курса</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Химия в Skysmart — выберите класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; background: #f7f8fa; margin: 0; padding: 48px 24px; line-height: 1.6; }
-  main { max-width: 700px; margin: 0 auto; text-align: center; }
-  h1 { font-size: 26px; margin: 0 0 16px; }
-  p { font-size: 16px; color: #3e4c59; }
-  a { color: #00a3d9; text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  :root{--bg:#fafafa;--fg:#0a0a0a;--accent:#ff2200;--dim:#5a5a5a;--border:3px solid #0a0a0a}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Space Mono',monospace;background:var(--bg);color:var(--fg);overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .acc{color:var(--accent)}
+  .topbar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:var(--border)}
+  .topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.15em}
+  .switcher{display:inline-flex;border:var(--border);background:var(--bg)}
+  .switcher a{text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:10px 16px;color:var(--fg)}
+  .switcher a.active{background:var(--fg);color:var(--bg)}
+  .topbar-note{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+  .btn{display:inline-block;padding:16px 28px;border:var(--border);font-family:inherit;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--fg);background:transparent;cursor:pointer;transition:all .15s;text-align:center}
+  .btn:hover{background:var(--fg);color:var(--bg)}
+  .btn-fill{background:var(--fg);color:var(--bg)}
+  .btn-fill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-red{background:var(--accent);color:#fff}
+  .btn-red:hover{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+  .text-link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .hero{padding:72px 0 80px;border-bottom:var(--border);position:relative;overflow:hidden}
+  .hero::after{content:'ХИМИЯ';position:absolute;bottom:24px;right:16px;font-size:clamp(72px,13vw,180px);font-weight:700;color:transparent;-webkit-text-stroke:2px var(--fg);line-height:.85;pointer-events:none;opacity:.55}
+  .hero-grid{display:grid;grid-template-columns:42fr 58fr;gap:40px;align-items:center;position:relative;z-index:1}
+  .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:22px;font-weight:700}
+  h1{font-size:clamp(40px,5.2vw,72px);font-weight:700;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+  .hero-lead{font-size:16px;color:var(--dim);margin-top:26px;line-height:1.65;max-width:520px}
+  .grade-switch{display:inline-flex;border:var(--border);margin-top:26px;background:var(--bg)}
+  .grade-btn{padding:12px 22px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;color:var(--fg)}
+  .grade-btn.active{background:var(--accent);color:#fff}
+  .grade-note{font-size:13px;color:var(--dim);margin-top:12px;line-height:1.5}
+  .price-row{margin-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .price-big{font-size:clamp(36px,4vw,54px);font-weight:700;line-height:1}
+  .price-note{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+  .hero-cta{margin-top:30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .hero-video{border:var(--border);background:#0a0a0a}
+  .hero-video video{width:100%;display:block;aspect-ratio:16/9;background:#0a0a0a}
+  .video-caption{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-top:12px}
+  section{padding:76px 0;border-bottom:var(--border)}
+  .sec-label{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:16px;font-weight:700}
+  h2{font-size:clamp(30px,4.6vw,56px);font-weight:700;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:20px;max-width:900px}
+  .lead{font-size:16px;color:var(--dim);line-height:1.65;max-width:65ch}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px}
+  .bcard{padding:30px 24px;border:var(--border);margin:-1.5px;background:var(--bg)}
+  .bnum{font-size:44px;font-weight:700;color:var(--accent);line-height:1;margin-bottom:16px}
+  .bcard h3{font-size:18px;margin-bottom:12px;line-height:1.3;text-transform:uppercase}
+  .bcard p{font-size:14px;color:var(--dim);line-height:1.6}
+  .split{display:grid;grid-template-columns:45fr 55fr;gap:44px;align-items:start}
+  .split-40{display:grid;grid-template-columns:40fr 60fr;gap:44px;align-items:start}
+  .steps-list{margin-top:30px;list-style:none}
+  .steps-list li{display:flex;gap:18px;padding:18px 0;border-bottom:2px solid var(--fg)}
+  .steps-list .sn{font-size:28px;font-weight:700;color:var(--accent);line-height:1;flex:none}
+  .steps-list b{display:block;font-size:16px;text-transform:uppercase;margin-bottom:6px}
+  .steps-list span{font-size:14px;color:var(--dim);line-height:1.55}
+  .placeholder{border:var(--border);background:repeating-linear-gradient(45deg,#ececec 0 12px,#fafafa 12px 24px);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;min-height:220px}
+  .placeholder span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;background:var(--bg);border:2px solid var(--fg);padding:10px 14px;line-height:1.5}
+  .section-link{margin-top:26px}
+  .note-line{margin-top:26px;font-size:15px;line-height:1.6;max-width:75ch}
+  .note-strip{margin-top:26px;border:var(--border);padding:20px 24px;font-size:15px;line-height:1.6;background:var(--bg)}
+  .under-btn{margin-top:28px;display:flex;justify-content:flex-end}
+  .plain-list{list-style:none;margin-top:24px}
+  .plain-list li{padding:13px 0;border-bottom:2px solid var(--fg);font-size:15px;line-height:1.5}
+  .plain-list li::before{content:'→ ';color:var(--accent);font-weight:700}
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:var(--border)}
+  .tl-cell{padding:26px 24px;border:var(--border);margin:-1.5px;background:var(--bg)}
+  .tl-date{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:6px 10px;margin-bottom:16px}
+  .tl-cell h3{font-size:17px;text-transform:uppercase;margin-bottom:10px;line-height:1.3}
+  .tl-cell p{font-size:14px;color:var(--dim);line-height:1.6}
+  .two-panels{display:grid;grid-template-columns:1fr 1fr;margin-top:40px}
+  .panel{border:var(--border);margin:-1.5px;padding:30px 26px;background:var(--bg)}
+  .panel h3{font-size:18px;text-transform:uppercase;margin-bottom:16px}
+  .panel .placeholder{margin-bottom:18px;min-height:150px}
+  .included-box{border:var(--border);padding:8px 26px 18px;background:var(--bg)}
+  .included-box li{border-bottom:1px solid #bbb}
+  .included-box li:last-child{border-bottom:0}
+  .task-widget{border:var(--border);padding:28px;background:var(--bg)}
+  .task-meta{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}
+  .task-q{font-size:20px;line-height:1.45;margin-bottom:20px;font-weight:700}
+  .options{display:grid;gap:10px}
+  .opt{text-align:left;padding:14px 16px;border:2px solid var(--fg);background:var(--bg);font:inherit;font-size:15px;color:var(--fg);cursor:pointer}
+  .opt:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+  .opt.right{background:var(--fg);color:var(--bg)}
+  .opt.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+  .field{width:100%;padding:14px 16px;border:2px solid var(--fg);font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border-radius:0}
+  .field:focus{outline:3px solid var(--accent);outline-offset:0}
+  .field.right{border-color:var(--fg);background:#e7e7e7}
+  .field.wrong{border-color:var(--accent);background:#ffe9e5}
+  .check-row{margin-top:14px}
+  .btn-small{padding:12px 22px;font-size:13px}
+  .match-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+  .blanks-row{display:flex;gap:12px;flex-wrap:wrap}
+  .blanks-row .field{width:150px}
+  .blanks-row label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:6px}
+  .feedback{margin-top:16px;min-height:24px;font-size:15px;line-height:1.55}
+  .feedback.ok{font-weight:700}
+  .feedback.bad{color:var(--accent);font-weight:700}
+  .task-foot{margin-top:20px;display:flex;justify-content:flex-end}
+  .final-panel{background:var(--fg);color:var(--bg);border:var(--border);padding:44px 36px}
+  .final-panel .grade-switch{background:transparent;border-color:var(--bg);margin:0 0 28px}
+  .final-panel .grade-btn{color:var(--bg)}
+  .final-panel .grade-btn.active{background:var(--accent);color:#fff}
+  .final-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:center}
+  .final-panel h2{color:var(--bg);margin-bottom:14px}
+  .final-sub{color:#c9c9c9;line-height:1.65;max-width:55ch}
+  .final-points{margin-top:20px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;line-height:1.7;color:var(--bg)}
+  .final-side{text-align:left}
+  .final-side .price-big{color:var(--bg);display:block;margin-bottom:20px}
+  .faq details{border-bottom:var(--border)}
+  .faq details:first-of-type{border-top:var(--border)}
+  .faq summary{cursor:pointer;font-size:17px;font-weight:700;padding:22px 4px;list-style:none;text-transform:uppercase;line-height:1.4}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .qn{color:var(--accent);margin-right:12px}
+  .faq details p{padding:0 4px 24px;color:var(--dim);line-height:1.65;max-width:75ch;font-size:15px}
+  footer{padding:26px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+  .modal-overlay{position:fixed;inset:0;background:rgba(10,10,10,.65);display:none;align-items:center;justify-content:center;padding:24px;z-index:200}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--bg);border:var(--border);box-shadow:10px 10px 0 #0a0a0a;padding:40px 36px;max-width:480px;width:100%;text-align:center}
+  .modal h3{font-size:26px;text-transform:uppercase;margin-bottom:14px}
+  .modal p{color:var(--dim);line-height:1.6}
+  .modal .btn{margin-top:24px}
+  .hub-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:44px}
+  .hub-card{border:var(--border);margin:-1.5px;padding:28px;background:var(--bg)}
+  .hub-card video{width:100%;display:block;aspect-ratio:16/9;background:#0a0a0a;border:var(--border)}
+  .hub-card h3{font-size:22px;text-transform:uppercase;line-height:1.25;margin:18px 0 10px}
+  .hub-card p{color:var(--dim);font-size:14px;line-height:1.6}
+  .hub-price{margin:18px 0 22px;font-weight:700;font-size:17px}
+  .hub-card .btn{width:100%}
+  .hub-note{border:var(--border);margin-top:28px;padding:22px 26px;line-height:1.65;font-size:15px}
+  @media(max-width:860px){
+    .hero-grid,.split,.split-40,.grid3,.grid4,.timeline,.two-panels,.hub-grid,.final-grid,.match-row{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .hero{padding:48px 0 64px}
+    .hero::after{display:none}
+    .under-btn{justify-content:flex-start}
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Задание 4 — Презентация курса</h1>
-  <p>Презентация курса по химии для родителей. Будет добавлена позже.</p>
-  <p><a href="index.html">← Назад к списку заданий</a></p>
-</main>
+<header class="topbar"><div class="wrap topbar-inner">
+  <span class="brand">Skysmart · Химия</span>
+  <span class="topbar-note">Два курса в записи</span>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Skysmart · Химия в записи</p>
+    <h1>Химия в Skysmart<br>Выберите <span class="acc">класс</span></h1>
+    <p class="hero-lead">Два видео покажут формат курсов. Дальше откройте страницу своего класса: там программа, цена и условия доступа.</p>
+    <div class="hub-grid">
+      <div class="hub-card">
+        <p class="sec-label">01 · 8–9 классы</p>
+        <video controls playsinline preload="metadata" poster="video-chem/renders/poster-89.jpg" src="video-chem/renders/demo-89-full.mp4"></video>
+        <p class="video-caption">Видео: как устроен курс для 8–9 классов за 1 минуту 18 секунд</p>
+        <h3>Год химии в одном выбранном классе</h3>
+        <p>Видеоуроки по школьной программе, задания с проверкой сразу, план на неделю и отчёт родителю.</p>
+        <p class="hub-price">14 900 ₽ · один класс · год</p>
+        <a class="btn btn-fill" href="06-landing-chem.html">Смотреть курс для 8–9 классов</a>
+      </div>
+      <div class="hub-card">
+        <p class="sec-label">02 · 10–11 классы · ЕГЭ</p>
+        <video controls playsinline preload="metadata" poster="video-chem/renders/poster-ege.jpg" src="video-chem/renders/demo-ege-full.mp4"></video>
+        <p class="video-caption">Видео: как устроен курс к ЕГЭ за 1 минуту 12 секунд</p>
+        <h3>Химия к ЕГЭ: все 72 урока сразу</h3>
+        <p>Повторение по темам экзамена, практика после уроков, пробники с конца октября и эфиры по второй части.</p>
+        <p class="hub-price">14 900 ₽ полностью · доступ на 2 года</p>
+        <a class="btn btn-fill" href="06-landing-chem-ege.html">Смотреть курс к ЕГЭ для 10–11 классов</a>
+      </div>
+    </div>
+    <div class="hub-note">Цена в обоих курсах — 14 900 ₽. Условия доступа различаются: для 8–9 классов доступ даётся на год в один выбранный класс, для 10–11 классов — на 2 года ко всем 72 урокам.</div>
+  </div>
+</section>
+
+<footer class="wrap"><span>Skysmart · Химия в записи</span><span>Два курса · выберите класс</span></footer>
+
+<script>document.querySelectorAll('video').forEach(v=>v.addEventListener('loadedmetadata',()=>{v.currentTime=2;},{once:true}));</script>
 </body>
 </html>
