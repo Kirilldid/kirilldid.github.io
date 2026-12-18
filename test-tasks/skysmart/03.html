@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 3 — Как выпустить курс химии: от идеи до первых учеников</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; background: #f7f8fa; margin:0; padding-top:56px; line-height:1.6; }
+  main { max-width: 900px; margin:0 auto; padding:32px 24px 48px; }
+  h1 { font-size:26px; margin:0 0 12px; }
+  h2 { font-size:20px; margin:36px 0 12px; }
+  p { margin:0 0 12px; }
+  .lead { font-size:16px; color:#3e4c59; }
+  .card { background:#fff; border:1px solid #d9dee5; border-radius:10px; padding:16px 20px; margin:12px 0; }
+  .placeholder { color:#9aa5b1; font-style:italic; }
+  .toc { position: fixed; top:0; left:0; right:0; width:100%; background:#fff; border-bottom:1px solid #d9dee5; padding:10px 24px; font-size:13px; z-index:50; display:flex; align-items:center; gap:14px; flex-wrap:nowrap; overflow-x:auto; box-shadow:0 1px 8px rgba(31,41,51,0.06); box-sizing:border-box; white-space:nowrap; }
+  .toc-title { font-weight:700; font-size:11px; letter-spacing:0.04em; color:#616e7c; text-transform:uppercase; margin-right:8px; }
+  .toc a { display:inline-block; padding:6px 10px; color:#3e4c59; text-decoration:none; border-radius:6px; }
+  .toc a:hover { background:#f5f7fa; }
+  .toc a.active { background:#eef1f5; font-weight:600; color:#1f2933; }
+  .small { font-size:13px; color:#616e7c; }
+  .overlay { position: fixed; inset: 0; background: rgba(31, 41, 51, 0.45); display: none; align-items: flex-start; justify-content: center; padding: 48px 16px; overflow-y: auto; z-index: 100; }
+  .overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 12px; max-width: 760px; width: 100%; padding: 28px 28px 24px; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+  .modal .close { position: absolute; top: 12px; right: 14px; border: none; background: none; font-size: 26px; line-height: 1; color: #616e7c; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+  .modal .close:hover { background: #eef1f5; color: #1f2933; }
+</style>
+</head>
+<body>
+<nav class="toc" id="toc">
+  <div class="toc-title">Задание 3</div>
+  <a href="#stages">Этапы производства</a>
+  <a href="#roles">Кто что делает</a>
+  <a href="#ai">Нейросети и проверка качества</a>
+  <a href="#timeline">Сроки</a>
+  <a href="#gantt">Гант</a>
+  <a href="#risks">Риски</a>
+  <a href="#success">Признаки успеха</a>
+</nav>
+<main>
+<h1>Задание 3 — Как выпустить курс химии: от идеи до публикации и первых учеников</h1>
+<p class="lead">Курс из Задания 2: сначала пилот для 10–11 классов на готовом видео-ЕГЭ, затем полноценная школьная программа 8–9 классов из репетиторских материалов к сентябрю. Ниже — план производства двумя волнами.</p>
+
+<h2 id="stages">Этапы производства и их последовательность</h2>
+<div class="card">
+  <p><b>Два продукта — два плана.</b> Пилот 10–11 и курс 8–9 имеют разных покупателей, разные обещания и разные сроки. Планы ниже не смешиваются: волна 1 проверяет спрос на переупаковку существующего видео-ЕГЭ, волна 2 создаёт новый школьный курс из репетиторских материалов.</p>
+  <p><b>Волна 1 — пилот 10–11 классов (запуск в феврале).</b> Это переупаковка существующего годового видео-ЕГЭ по химии — 72 урока в записи с Алиной, все открыты сразу, практика после тем, ежемесячные пробники и эфиры со второй частью. Мы не создаём новый видеокурс: контент тот же, но вокруг него собирается система сопровождения из Задания 1 — первый шаг, план на неделю, отчёт родителю, нарезка уроков. Селфстади в этой волне продаётся как даунсейл через менеджеров и рассылки — он не отбирает трафик у основного курса, а предлагает переупаковку тем, кто прошёл мимо дорогого формата. Если успеем запустить в январе–феврале, можно попробовать сниженные цены для 10–11 — доступ не на год, а до конца учебного года, для тех, кто хочет догнать программу, но не готов платить полную сумму.</p> <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin:14px 0 6px;">
+    <div style="flex:1 1 150px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>1. Аудит уроков</b><br /><span class="small">по темам школьной программы</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 170px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>2. Нарезка и адаптация</b><br /><span class="small">блоки по 5–9 минут, таймкоды, автопроверка заданий</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 170px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>3. Селфстади-обёртка</b><br /><span class="small">анкета целей и уровня, переработанная диагностика, первый шаг за 7 минут, план на неделю</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 150px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>4. Сборка в LMS</b><br /><span class="small">на нарезанных уроках</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 160px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>5. Проход пути ученика</b><br /><span class="small">от оплаты до первого задания</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 170px; background:#dbeafe; border-radius:12px; padding:12px; text-align:center;"><b>6. Публикация и продажи</b><br /><span class="small">страница селфстади 10–11, менеджеры и рассылки по базе</span></div>
+  </div></p>
+  <p><b>Волна 2 — полноценный курс 8–9 классов (запуск к августу–сентябрю).</b> Материалы: репетиторская школьная программа 8 класса, репетиторский ОГЭ 8–9 классов и существующие презентации и задания. Использую материалы и объяснения преподавателей, диалоги с учеником вырезаю или пересобираю тему по материалам урока. <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin:14px 0 6px;">
+    <div style="flex:1 1 150px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>1. Аудит записей</b><br /><span class="small">по темам ФРП 8–9 классов</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 160px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>2. Программы и отбор фрагментов</b><br /><span class="small">по классам, метка «класс + уровень» у каждого урока</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 180px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>3. Адаптация</b><br /><span class="small">нарезка по 5–9 минут, таймкоды, задания с автопроверкой, диагностические варианты</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 140px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>4. Сборка в LMS</b></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 170px; background:#eef1f5; border-radius:12px; padding:12px; text-align:center;"><b>5. Объявление и предпродажи</b><br /><span class="small">«в разработке» с февраля, предпродажи с июля</span></div>
+    <div style="align-self:center; color:#00a3d9; font-weight:800; font-size:20px;">→</div>
+    <div style="flex:1 1 170px; background:#dbeafe; border-radius:12px; padding:12px; text-align:center;"><b>6. Публикация и онбординг</b><br /><span class="small">к старту учебного года, первые ученики</span></div>
+  </div></p>
+  <p><b>Распределение тем и уроков по классам.</b> Чтобы не путаться при аудите, каждый существующий урок помечаю меткой «класс + уровень» (вводный / школьный / экзаменационный). Одна и та же тема встречается максимум в двух соседних ступенях на разной глубине: определение и простые задания в 8 классе, свойства классов веществ и формат ОГЭ в 9 классе, обобщение и вторая часть ЕГЭ в 10–11 классах. Урок целиком между классами не переезжает — один вебинар может дать фрагменты в разные классы.</p>
+  <table style="width:100%; font-size:12.5px; border-collapse:collapse; margin:12px 0;">
+    <thead><tr><th style="text-align:left; padding:8px 9px; background:#eef1f5;">Класс</th><th style="text-align:left; padding:8px 9px; background:#eef1f5;">Темы</th><th style="text-align:left; padding:8px 9px; background:#eef1f5;">Уроков на ленде</th><th style="text-align:left; padding:8px 9px; background:#eef1f5;">Источник материала</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:7px 9px; border-top:1px solid #e4e7eb;"><b>8 класс</b></td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Первоначальные понятия, смеси, формулы и валентность, моль, строение атома и периодический закон, связь, типы реакций, кислород, водород, вода и растворы</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">от 32 до ~64</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Репетиторская школьная программа 8 класса. Реальный источник — курс ОГЭ-подготовки на 32 урока (8–9 классы вместе), из которого отбираются темы 8 класса. В селфстади-формате каждый урок с преподавателем (45–60 мин) нарезается на 2 микролекции (5–9 мин) + 1 задание с автопроверкой</td></tr>
+      <tr><td style="padding:7px 9px; border-top:1px solid #e4e7eb;"><b>9 класс</b></td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Неметаллы по группам, металлы, классы неорганических веществ, электролитическая диссоциация, ионный обмен и ОВР, качественные реакции и эксперимент, расчёты ОГЭ</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">от 32 до ~64</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Репетиторский ОГЭ 8–9 классов (отбор тем 9 класса). Реальный источник — тот же курс ОГЭ-подготовки на 32 урока. Так же, как для 8 класса: 2 микролекции (5–9 мин) и 1 задание с автопроверкой на урок</td></tr>
+      <tr><td style="padding:7px 9px; border-top:1px solid #e4e7eb;"><b>10 класс (пилот)</b></td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Органическая химия: углеводороды, кислород- и азотсодержащие вещества, углеводы, белки</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">36</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Видео-ЕГЭ: уроки 25–48 и 61–72</td></tr>
+      <tr><td style="padding:7px 9px; border-top:1px solid #e4e7eb;"><b>11 класс (пилот)</b></td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Теория в глубину, сложные вещества, металлы и неметаллы, скорость и равновесие, гидролиз и электролиз, задания второй части и пробники</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">36</td><td style="padding:7px 9px; border-top:1px solid #e4e7eb;">Видео-ЕГЭ: уроки 1–24 и 49–60</td></tr>
+    </tbody>
+  </table>
+  <p>Число уроков на ленде — следствие программы, а не маркетинговая цель. Сейчас у нас есть курс ОГЭ-подготовки на 32 урока с преподавателем (8–9 классы вместе): каждый урок — 45–60 минут, охватывает 1–2 подтемы. В селфстади-формате каждый такой урок нарезается на 2 микролекции (5–9 минут) плюс 1 задание с автопроверкой — итого примерно 64 микролекции на класс. Точное число станет известно после аудита записей: если какая-то тема закрывается одним фрагментом, урока повторения ради круглой цифры не добавляю.</p>
+  <p>На обоих этапах я как продюсер веду план, собираю курс в LMS своими руками, прохожу путь ученика целиком до публикации и отвечаю за тексты онбординга, писем и анкеты.</p>
+</div>
+
+<h2 id="roles">Кто что делает</h2>
+<div class="card">
+  <table style="width:100%; font-size:13px; border-collapse:collapse;">
+    <thead><tr><th style="text-align:left; padding:8px 10px; background:#eef1f5;">Роль</th><th style="text-align:left; padding:8px 10px; background:#eef1f5;">Ответственность</th><th style="text-align:left; padding:8px 10px; background:#eef1f5;">Что делаю я как продюсер</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Методисты</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Программы по ФРП, критерии диагностики, точечные консультации по спорным темам</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Готовлю список вопросов пачкой, получаю ответы асинхронно, сам отвечаю за сроки</td></tr>
+      <tr><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Преподаватели</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Существующие записи вебинаров и уроков. По умолчанию никого не дёргаю на досъёмку. Преподаватели, ведущие занятия на основных курсах 10–11, уже есть на платформе — продюсер согласует расписание, чтобы покупатели селфстади могли подключаться к существующим эфирам. Для 8–9 — поискать занятия в других курсах на платформе или заложить отдельный формат активностей. Кружки, упомянутые на ленде селфстади, остаются опцией — без деталей, пока формат не определён.</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Использую готовые записи преподавателей как исходные материалы; согласую расписание эфиров с преподавателями и методистами</td></tr>
+      <tr><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Монтаж (подрядчик)</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Нарезка длинных записей на блоки по 5–9 минут, таймкоды, чистка от лишних пауз и персональных данных</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Даю ТЗ с примерами, принимаю каждый модуль, часть нарезки делаю сам</td></tr>
+      <tr><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Дизайн (подрядчик)</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Страница селфстади по химии, обложки модулей, экраны анкеты и диагностики</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Прототипы экранов собираю сам, подрядчику отдаю финальную вёрстку по потребности (в зависимости от того, как организован доступ, могу и сам залить обновленную версию)</td></tr>
+      <tr><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Платформа</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">LMS: уроки, диагностика, задания с автопроверкой, письма и уведомления</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Собираю курс в LMS своими руками, прохожу путь ученика до первого задания и согласую стыки с командой платформы</td></tr>
+      <tr><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Пруфридеры</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Проверка заданий и текстов перед публикацией</td><td style="padding:7px 10px; border-top:1px solid #e4e7eb;">Отдаю все сгенерированные и собранные мной материалы на вычитку до публикации</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="ai">Что можно сгенерировать с помощью нейросетей и как проверять качество</h2>
+<div class="card">
+  <p>С помощью нейросетей делаю черновики, которые потом проверяю руками: варианты расчётных заданий по темам, карточки терминов и формулы, входную анкету целей и уровня, черновики субтитров и таймкодов по расшифровкам записей, конспекты и тексты онбординга и писем.</p>
+  <p>Тексты и задания проходят пруфридеров; ключевые темы смотрит методист на консультации; перед публикацией сам прохожу весь путь ученика в LMS — от письма об оплате до первого задания и отчёта родителю. Отдельно проверяю настройку событий аналитики: каждое событие (first_open, первый шаг, задание, отчёт родителю) фиксируется и проверяется вручную перед запуском.</p>
+  <p>Постепенно собираю собственный пул скиллов в OpenCode / Claude / Gemini: промпты и шаблоны под типы задач курса, которые учатся на наших текстах и на правках пруфридеров и методистов — каждая вычитка становится правилом для следующего прохода генерации. Отдельно настраиваю подключения агента к источникам данных: аналитике для метрик запусков, Tilda или той площадке, где публикуются новые страницы селфстади, и к LMS — чтобы собирать задания, смотреть прогресс когорты и обновлять курс из одного рабочего места.</p>
+</div>
+
+<h2 id="timeline">Сроки: этап за этапом и весь запуск</h2>
+<div style="background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:18px 20px; margin:6px 0 14px;">
+  <p style="margin:0; font-size:15px;">💡 <b>Дисклеймер по срокам.</b> Сроки ниже — очень приблизительные. Точно посчитать объём работ для тестового задания нельзя, особенно для подготовки материалов 8–9 классов: точный объём станет понятен только после аудита репетиторских записей на этапе волны 2. Недели и месяцы здесь задают порядок работ и точки запуска, а не обещание по конкретным датам.</p>
+</div>
+<div class="card">
+  <p><b>Пилот 10–11 классов — около 6 недель до запуска в феврале.</b> Неделя 1–2: аудит видео-ЕГЭ, структура обёртки. Неделя 3: входная анкета и переработанная диагностика, тексты писем. Неделя 4–5: сборка в LMS и страница селфстади. Неделя 6: проход пути ученика, правки, публикация и рассылки менеджерам и базе.</p>
+  <p><b>Основная волна 8–9 классов — модульный запуск, а не одним днём в сентябре.</b> Февраль–март: аудит репетиторских материалов 8–9 классов и программы по классам. Апрель–май: готовы модули 1–3 восьмого класса (первоначальные понятия, формулы и моль, атом и связь) — открываю их текущему восьмому классу на вторую половину года, сразу после пилота. Много продаж в конце учебного года не ожидаю, но и смысла не выпускать нет: это возможность начать тестировать обёртку и получить первые данные до сентябрьского пика. Июнь–июль: модули 4–7 восьмого класса, сборка в LMS и предпродажи полного курса по базе. Август: девятый класс (неметаллы, металлы, классы веществ, эксперимент), финальный QA и обучение менеджеров. Сентябрь: полный курс 8–9 классов к старту учебного года — основной пик продаж.</p>
+  <p><b>Почему так по спросу.</b> Динамика Вордстата по запросу «подтянуть химию» в 2026 году: зимой база 113–131 в месяц, дальше рост — июнь 173, июль 196, август 220, сентябрь 207, осенью 185–191. Спрос начинает расти уже с июня, а в сентябре выходит на плато. Запросы «подготовка к ОГЭ по химии» дают пики в сентябре–октябре (6–8 тыс. в месяц) при провале в июле, а «репетитор по химии» пикует в сентябре (25–31 тыс.). Поэтому предпродажи ставлю на июль, когда спрос уже растёт, а полный запуск — к сентябрю, на пик. Модульный старт в апреле дополнительно ловит текущий восьмой класс до лета: ждать сентября полного курса для него поздно, он к тому моменту уже в девятом классе.</p>
+  <p class="small" style="margin-top:10px;">Подробный гант с 16 этапами — в разделе <a href="#gantt">«Детальный гант»</a> ниже.</p>
+</div>
+
+<h2 id="gantt">Детальный гант: от идеи до первых учеников</h2>
+<div class="card" style="text-align:center; padding:24px;">
+  <p style="margin:0 0 16px; color:#3e4c59;">Полный план запуска двумя волнами — 16 этапов с привязкой к месяцам. Нажмите кнопку, чтобы открыть подробную таблицу.</p>
+  <button id="open-gantt" class="tbtn" style="padding:10px 24px; font-size:15px; background:#1f2933; color:#fff; border-color:#1f2933;">Открыть подробный гант</button>
+</div>
+
+<div class="overlay" id="gantt-overlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:960px; padding:20px 20px 16px;">
+    <button class="close" id="gantt-close" aria-label="Закрыть">×</button>
+    <h2 style="margin:0 0 12px; font-size:18px;">Детальный гант запуска</h2>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; font-size:11px; border-collapse:collapse; min-width:700px;">
+        <thead><tr>
+          <th style="text-align:left; padding:6px 7px; background:#eef1f5; min-width:220px;">Этап</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Дек</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Янв</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Фев</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Мар</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Апр</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Май</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Июн</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Июл</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Авг</th>
+          <th style="padding:6px 7px; background:#eef1f5;">Сен</th>
+        </tr></thead>
+        <tbody>
+          <tr><td colspan="11" style="padding:4px 7px; background:#e8f5e9; font-weight:600; font-size:11px; border-top:1px solid #e4e7eb;">Волна 1 — пилот 10–11 (переупаковка видео-ЕГЭ)</td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">1. Аудит видео-ЕГЭ (72 урока), структура обёртки</td><td style="border-top:1px solid #e4e7eb; background:#bbf7d0;"></td><td style="border-top:1px solid #e4e7eb; background:#bbf7d0;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">2. Нарезка и адаптация (блоки 5–9 мин, таймкоды, автопроверка)</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#86efac;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">3. Селфстади-обёртка (анкета, диагностика, первый шаг, план)</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#86efac;"></td><td style="border-top:1px solid #e4e7eb; background:#86efac;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">4. Сборка в LMS, нарезанные уроки</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#86efac;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">5. Проход пути ученика, QA, правки</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#86efac;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">6. Публикация и продажи (менеджеры, рассылки)</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#86efac;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td colspan="11" style="padding:4px 7px; background:#e3f2fd; font-weight:600; font-size:11px; border-top:1px solid #e4e7eb;">Волна 2 — школьный курс 8–9 (из репетиторских материалов)</td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">7. Аудит репетиторских записей 8–9, программы по классам</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">8. Отбор фрагментов по классам, метки «класс + уровень»</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">9. Нарезка 8 класса (2 микролекции + задание на урок)</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">10. Модули 1–3 (8 класс) — предзапуск текущему 8 классу</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">11. Нарезка модулей 4–7 (8 класс)</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">12. Сборка 8 класса в LMS, предпродажи полного курса</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">13. Нарезка 9 класса (неметаллы, металлы, классы веществ, эксперимент)</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">14. Сборка 9 класса в LMS</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">15. QA, обучение менеджеров, финальная проверка</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#93c5fd;"></td><td style="border-top:1px solid #e4e7eb;"></td></tr>
+          <tr><td style="padding:5px 7px; border-top:1px solid #e4e7eb;">16. Запуск полного курса 8–9 классов</td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb;"></td><td style="border-top:1px solid #e4e7eb; background:#fde68a;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:10px; text-align:left;">Зелёный — волна 1 (пилот 10–11). Синий — волна 2 (8–9). Жёлтый — запуск. Сроки приблизительные.</p>
+  </div>
+</div>
+
+<h2 id="risks">Риски и что с ними делать</h2>
+<div class="card">
+  <ul style="margin:4px 0 0 18px; font-size:14px;">
+    <li><b>Права на исходные записи не подтверждены.</b> План строится на 72 уроках видео-ЕГЭ и репетиторских записях 8–9 классов. До нарезки нужно проверить: (1) записи существуют в полном объёме и не повреждены; (2) их удобно нарезать на блоки по 5–9 минут; (3) договоры с преподавателями позволяют монтировать и продавать фрагменты как новый курс. Если не позволяют — попытаться согласовать использование с преподавателями. Без этого пункта нарезка и продажа под вопросом. Ответственный: продюсер. Срок: до начала аудита волн 1 и 2.</li>
+    <li><b>В репетиторских записях есть голоса и имена детей.</b> В публичный курс они не попадают: отбираю фрагменты с объяснениями преподавателя, диалоговые куски вырезаю, тему при необходимости пересобираю по материалам урока.</li>
+    <li><b>Качество исходных записей неоднородное.</b> На аудите помечаю слабые уроки и слабые темы, их в первую волну не беру — пилот собираю только из тех записей, что уже прошли проверку платформами вебинаров и ЕГЭ-видео.</li>
+    <li><b>Существующие преподаватели заняты.</b> План сознательно строится без их новой съёмки: работаю с готовыми записями, а вопросы методисту и преподавателям собираю списком и задаю асинхронно, точечно.</li>
+    <li><b>Подрядчики по монтажу и дизайну могут сдвигать сроки.</b> Часть нарезки и прототипов делаю сам, подрядчикам отдаю ТЗ с примерами и принимаю по модулям, а не всем курсом в конце.</li>
+    <li><b>Я один веду обе волны параллельно с февраля.</b> Пилот после запуска требует поддержки рассылок и метрик, а вторая волна в это же время идёт в производство. Держу буфер: адаптация 8–9 классов растянута с марта по май, сборка вынесена в июнь, поэтому сдвиг одного модуля не ломает сентябрьский запуск.</li>
+    <li><b>Лабораторная часть ограничена.</b> Опыты показываю в тех записях, что уже есть, и честно пишу в онбординге: практика с оборудованием остаётся в школе. Родитель покупает дополнение к школе, поэтому разрыв ожиданий минимален.</li>
+    <li><b>Пилот 10–11 продаёт переупаковку того же контента.</b> Он не отбирает трафик у основного курса: селфстади идёт только как даунсейл через менеджеров и рассылки, не через основной лендинг. Мы не отбираем трафик у видео-ЕГЭ — предлагаем систему сопровождения тем, кто по какой-то причине прошёл мимо дорогого формата или отсёк его. Позиционирование разграничиваю скриптом менеджеров: пилот — это видео-ЕГЭ с системой удержания (первый шаг, план, отчёт), существующий видео-ЕГЭ — экзаменационный формат без сопровождения. Пилот собираю из тех же записей, поэтому себестоимость низкая, а проверка спроса на обёртку стоит мало.</li>
+    <li><b>Низкий порог входа и удержание, как в Задании 1.</b> Закрываю первым шагом за 7 минут, анкетой целей на входе, планом на неделю и отчётом родителю с первого дня — и сразу смотрю воронку first_open за 24 часа и первое задание за 7 дней.</li>
+  </ul>
+</div>
+
+<h2 id="economy">Экономика (грубо)</h2>
+<div class="card">
+  <p><b>Цена.</b> 14 900 ₽ за предмет (гипотеза для 8–9 классов, требует проверки с продажами). Для пилота 10–11 цена отдельная — логика ниже не применяется.</p>
+  <p><b>Прямые затраты на запуск (волна 2):</b></p>
+  <ul style="margin:6px 0 10px 18px; font-size:14px;">
+    <li>Монтаж (подрядчик): нарезка ~136 уроков по 5–9 минут — основная статья. Оценка: 200–400 тыс. ₽.</li>
+    <li>Дизайн (подрядчик): страница селфстади, обложки модулей, экраны анкеты и диагностики. Оценка: 50–100 тыс. ₽.</li>
+    <li>Время продюсера: аудит, сборка в LMS, онбординг, письма, проход пути — ~3–4 месяца полной занятости.</li>
+    <li>Время методистов и преподавателей: точечные консультации, проверка заданий — в рамках существующей нагрузки, без отдельного бюджета.</li>
+  </ul>
+  <p><b>Точка безубыточности:</b> при цене 14 900 ₽ и прямых затратах ~300–500 тыс. ₽ нужно продать 20–35 курсов, чтобы покрыть прямые затраты. Часы продюсера не включены — они оплачиваются зарплатой и не считаются прямым расходом запуска.</p>
+  <p><b>Что не считаем:</b> строгую unit-экономику (LTV, CAC, маржу) — нет данных по конверсиям менеджеров, стоимости привлечения и удержанию. Это гипотеза для проверки после пилота.</p>
+</div>
+
+<h2 id="success">По каким признакам через месяц и через три месяца пойму, что курс получился</h2>
+<div class="card">
+  <p><b>Сначала сравниваю пилот с действующими годовыми курсами</b> по метрикам старта, D30 и L28 по когортам. Абсолютные цифры конверсии и удержания сами по себе мало говорят.</p>
+  <p>Срез по запросам и менеджерам лучше было сделать до выбора предмета: посмотреть запросы на другие курсы в каталоге и поработать с менеджерами продаж — какие предметы чаще спрашивают, от каких дорогих продуктов отказываются в пользу записи и где родитель готов платить за готовый маршрут. Этих данных у меня нет, опора — Вордстат и каталог; сравнение с запусками внутри компании — первый шаг после публикации пилота.</p>
+  <p><b>Через месяц после запуска пилота (10–11 классов).</b> Сначала смотрю продажи и отклик каналов, которые реально приводят учеников: конверсии менеджеров с вводных уроков, открываемость и переходы рассылок по сегментам отказников от дорогих продуктов и интересовавшихся химией. Дальше — ранние сигналы удержания из Задания 1: доля открывших курс за 24 часа, доля сделавших первый шаг за 7 дней, доля прошедших входную анкету и диагностику. Если эти цифры растут — обёртка работает, можно масштабировать рассылки.</p>
+  <p><b>Через три месяца после запуска.</b> Смотрю те же метрики, что в Задании 1, по когортам: долю начавших первый урок (ориентир — выше текущих ~60% по селфстади), D30 Zero-Use (ориентир — ниже текущих: больше 33%), L28 Active (около 20% сейчас) и L28 Meaningful (около 6,7% сейчас) через полные 28 дней. Дополнительно — возвраты и завершённые темы: курс получился, если ученики доходят до конца модулей и родители открывают еженедельные отчёты. Для второй волны 8–9 классов те же проверки повторяю после сентября: старт за 24 часа, первое задание за 7 дней, а через 28 дней — два урока в два разных дня за 28 дней.</p>
+<p><b>Пороги и правило остановки.</b></p>
+<ul style="margin:6px 0 10px 18px; font-size:14px;">
+  <li><b>Масштабировать:</b> first_open 24ч больше 70%, первый шаг за 7 дней больше 50%, D30 Zero-Use меньше 25%, L28 Meaningful больше 10% — и guardrails чистые (возвраты меньше 5%, жалобы меньше 2% от покупателей).</li>
+  <li><b>Дорабатывать:</b> метрики старта растут, но D30/L28 не сдвигаются — проблема не во входе, а в контенте или ритме. Пересматриваем нарезку, план на неделю, отчёт родителю.</li>
+  <li><b>Закрывать или переосмысливать:</b> first_open 24ч < 40% или D30 > 40% после 3 месяцев — обёртка не работает, возвращаемся к гипотезам Задания 1. Либо спроса на переупаковку нет — тогда пилот не масштабируем.</li>
+  <li><b>Guardrails:</b> возвраты, жалобы в саппорт, отказы от рассылок, NPS. Если любой guardrail ухудшается — останавливаем масштабирование до разбора.</li>
+</ul>
+  <p class="small">Строгую экономику на запуске отдельно не считаю: курс собирается почти без новой съёмки, основные затраты — время продюсера и задействованных сотрудников и подрядчиков по монтажу и дизайну. Поэтому главный финансовый критерий первых месяцев — продажи с менеджеров и рассылок при этих затратах покрывают работу команды.</p>
+</div>
+
+</main>
+<script>
+const tocLinks = document.querySelectorAll('.toc a');
+const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function onScroll(){ const y=window.scrollY+80; let active=sections[0]; for(const s of sections){ if(s.offsetTop <= y) active=s; } tocLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+active.id)); }
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+document.documentElement.style.scrollBehavior='smooth';
+
+// Гант-модалка
+document.getElementById('open-gantt').addEventListener('click', function() {
+  document.getElementById('gantt-overlay').classList.add('open');
+});
+document.getElementById('gantt-close').addEventListener('click', function() {
+  document.getElementById('gantt-overlay').classList.remove('open');
+});
+document.getElementById('gantt-overlay').addEventListener('click', function(e) {
+  if (e.target.id === 'gantt-overlay') document.getElementById('gantt-overlay').classList.remove('open');
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.getElementById('gantt-overlay').classList.remove('open');
+});
+</script>
+</body>
+</html>
