@@ -2470,49 +2470,38 @@ table.tbl{border-collapse:collapse;width:100%;background:var(--surface-white);
 </section>
 
 <!-- SLIDE:AI02 -->
-<section class="slide" id="ai02" data-title="Что закрыть AI-автоматизацией" data-sb="ai" data-gift="1">
+<section class="slide" id="ai02" data-title="Задачи вокруг ядра" data-sb="ai" data-gift="1">
   <header class="head anim">
     <p class="kicker">ИИ · Задачи вокруг ядра</p>
-    <h1 class="hl">Что вокруг ядра закрывает AI-автоматизация</h1>
+    <h1 class="hl">Ядро продукта уже разобрали. Теперь — мелкие задачи вокруг него</h1>
+    <p class="sub">Core-команда разработки отвечает за основную инфраструктуру продукта. А вокруг неё каждый день возникают небольшие задачи — их и закрывают AI-автоматизаторы. Несколько примеров:</p>
   </header>
-  <div class="body" style="flex-direction:column;gap:20px;justify-content:center">
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center" class="anim d1">
-      <span class="chip">Бот «Где заказ?»</span>
-      <span class="chip">Классификация обращений</span>
-      <span class="chip">Ответы на отзывы</span>
-      <span class="chip">Ежедневная сводка</span>
-    </div>
-    <div style="display:flex;justify-content:center" class="anim d2">
-      <div style="width:100%;max-width:520px;background:var(--surface-white);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden">
-        <div style="display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--container-low);border-bottom:1px solid var(--border-subtle)">
-          <span style="width:8px;height:8px;border-radius:50%;background:var(--outline-variant)"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--outline-variant)"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--outline-variant)"></span>
-          <span style="margin-left:auto;padding:3px 12px;border-radius:999px;background:var(--surface-white);border:1px solid var(--border-subtle);font-size:11px;font-weight:600;color:var(--text-muted)">t.me/dostavka_bot</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;min-height:180px">
-          <div style="display:flex;gap:8px;justify-content:flex-end">
-            <div style="max-width:75%;padding:10px 14px;border-radius:12px 12px 2px 12px;background:var(--primary);color:#fff;font-size:13px;line-height:1.4">Заказ 4821 — где моя еда?</div>
-          </div>
-          <div style="display:flex;gap:8px">
-            <span style="width:28px;height:28px;flex:none;border-radius:50%;background:var(--tertiary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">Б</span>
-            <div style="max-width:78%;padding:10px 14px;border-radius:2px 12px 12px 12px;background:var(--container-low);font-size:13px;line-height:1.4">Курьер забрал заказ в 19:05, будет к 19:40.<br>Показать курьера на карте?</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;border-top:1px solid var(--border-subtle);padding:8px 12px">
-          <span style="flex:1;font-size:12px;font-weight:600;color:var(--text-muted)">Написать сообщение…</span>
-          <svg style="width:14px;height:14px;color:var(--primary)"><use href="#i-send"/></svg>
-        </div>
+  <div class="body" style="flex-direction:column;gap:18px;justify-content:center">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" class="anim d1">
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+        <span class="tile s48"><svg><use href="#i-bot"/></svg></span>
+        <span style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)">Для клиентов</span>
+        <p style="margin:0;font-size:16px;font-weight:800;line-height:1.3">Бот «Где заказ?»</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--on-surface-variant)">Сам узнаёт статус заказа в Telegram — без ожидания оператора</p>
       </div>
-    </div>
-    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap" class="anim d3">
-      <span class="pill" style="font-size:13px">Telegram</span>
-      <span class="arrow" style="font-size:16px">→</span>
-      <span class="pill" style="font-size:13px">номер заказа</span>
-      <span class="arrow" style="font-size:16px">→</span>
-      <span class="pill" style="font-size:13px">API доставки</span>
-      <span class="arrow" style="font-size:16px">→</span>
-      <span class="pill" style="font-size:13px">LLM</span>
-      <span class="arrow" style="font-size:16px">→</span>
-      <span class="pill" style="font-size:13px">ответ в чат</span>
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+        <span class="tile s48 t-sec"><svg><use href="#i-layers"/></svg></span>
+        <span style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary)">Для команды</span>
+        <p style="margin:0;font-size:16px;font-weight:800;line-height:1.3">Классификация обращений</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--on-surface-variant)">Сортирует входящие сообщения по темам — поддержке проще браться за работу</p>
+      </div>
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+        <span class="tile s48 t-ter"><svg><use href="#i-star"/></svg></span>
+        <span style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary)">Для команды</span>
+        <p style="margin:0;font-size:16px;font-weight:800;line-height:1.3">Ответы на отзывы</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--on-surface-variant)">Готовит черновики ответов — быстро и в одном стиле</p>
+      </div>
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+        <span class="tile s48"><svg><use href="#i-chart"/></svg></span>
+        <span style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary)">Для команды</span>
+        <p style="margin:0;font-size:16px;font-weight:800;line-height:1.3">Ежедневная сводка</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--on-surface-variant)">Короткая сводка по заказам и проблемам — перед началом дня</p>
+      </div>
     </div>
   </div>
 </section>
@@ -2657,7 +2646,7 @@ table.tbl{border-collapse:collapse;width:100%;background:var(--surface-white);
       </div>
 
     </div>
-    <div class="plate anim d2" style="text-align:center;padding:14px 20px">Сюда можно ворваться и без опыта в разработке: главное — уметь собирать автоматизации на n8n и работать с API</div>
+    <div class="plate anim d2" style="text-align:center;padding:14px 20px">Сюда можно ворваться и без опыта в разработке: главное — уметь собирать автоматизации на n8n, работать с API и с ИИ-агентами</div>
   </div>
 </section>
 
@@ -2812,7 +2801,7 @@ table.tbl{border-collapse:collapse;width:100%;background:var(--surface-white);
       <span class="chip" style="font-size:15px;padding:10px 20px">Личные проекты и портфолио</span>
       <span class="chip" style="font-size:15px;padding:10px 20px">Прототипы в IT-командах</span>
     </div>
-    <div class="plate anim d2" style="text-align:center;max-width:600px">Небольшая · срочная · некритичная — идеальный кандидат на вайбкодинг</div>
+    <div class="plate anim d2" style="text-align:center;max-width:600px">Небольшая, срочная и некритичная задача — хороший кандидат для вайбкодинга</div>
     <p class="anim d3" style="margin:0;font-size:16px;font-weight:700;color:var(--primary)">Первый проект можно собрать уже завтра вечером</p>
   </div>
 </section>
@@ -2856,7 +2845,7 @@ table.tbl{border-collapse:collapse;width:100%;background:var(--surface-white);
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
         <div style="display:flex;flex-direction:column;gap:4px">
           <span style="font-size:13.5px;font-weight:700;color:var(--primary)">Разработчики</span>
-          <span style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.35">Ускоряют написание фичей и рефакторинг в 2–3 раза</span>
+          <span style="font-size:12.5px;color:var(--on-surface-variant);line-height:1.35">Ускоряют написание фичей и рефакторинг</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:4px">
           <span style="font-size:13.5px;font-weight:700;color:var(--primary)">Тестировщики</span>
@@ -2885,62 +2874,62 @@ table.tbl{border-collapse:collapse;width:100%;background:var(--surface-white);
 <section class="slide" id="ai07c" data-title="Кейсы вайбкодинга" data-sb="ai" data-gift="2">
   <header class="head anim">
     <p class="kicker">ИИ · Кейсы вайбкодинга</p>
-    <h1 class="hl">Не-разработчики, которые собрали серьёзные продукты на Claude Code</h1>
+    <h1 class="hl">Люди без опыта разработки, которые собрали серьёзные продукты на Claude Code</h1>
   </header>
   <div class="body" style="flex-direction:column;gap:16px;justify-content:center">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="anim d1">
 
-      <div class="card l2" style="padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;gap:14px;align-items:flex-start">
-          <span class="tile s48"><svg><use href="#i-mobile"/></svg></span>
+          <span class="tile s28"><svg><use href="#i-mobile"/></svg></span>
           <div style="flex:1;min-width:0">
-            <p style="margin:0;font-size:17.5px;font-weight:800;line-height:1.25">Respiro — приложение в App Store за 6 недель</p>
+            <p style="margin:0;font-size:16.5px;font-weight:800;line-height:1.25">Respiro — приложение в App Store за 6 недель</p>
             <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-muted)">Проджект-менеджер, ни строчки кода до этого</p>
           </div>
         </div>
-        <p style="margin:0;font-size:14px;line-height:1.5;color:var(--on-surface-variant)">iOS-приложение для управления стрессом: сотни пользователей, внутри — система из 15+ ИИ-агентов, которыми он управлял как командой.</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.45;color:var(--on-surface-variant)">iOS-приложение для управления стрессом: сотни пользователей, внутри — система из 15+ ИИ-агентов, которыми он управлял как командой.</p>
         <div style="border-top:1px solid var(--border-subtle);padding-top:10px;margin-top:auto;display:flex;justify-content:flex-end">
           <a class="pill pri" href="https://claude.com/resources/articles/how-a-non-technical-project-manager-built-and-shipped-a-stress-management-app-with-claude-code-in-six-weeks" target="_blank" style="text-decoration:none;font-size:13px;padding:7px 13px">Кейс на claude.com →</a>
         </div>
       </div>
 
-      <div class="card l2" style="padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;gap:14px;align-items:flex-start">
-          <span class="tile s48 t-sec"><svg><use href="#i-window"/></svg></span>
+          <span class="tile s28 t-sec"><svg><use href="#i-window"/></svg></span>
           <div style="flex:1;min-width:0">
-            <p style="margin:0;font-size:17.5px;font-weight:800;line-height:1.25">CRM компании за 9 дней</p>
+            <p style="margin:0;font-size:16.5px;font-weight:800;line-height:1.25">CRM компании за 9 дней</p>
             <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-muted)">Консультант по Golden Visa, без опыта в коде</p>
           </div>
         </div>
-        <p style="margin:0;font-size:14px;line-height:1.5;color:var(--on-surface-variant)">Живая CRM: 4 роли, 3 языка, 31 активный инвестор на реальных данных — документы, финансы и платежи в одном месте.</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.45;color:var(--on-surface-variant)">Живая CRM: 4 роли, 3 языка, 31 активный инвестор на реальных данных — документы, финансы и платежи в одном месте.</p>
         <div style="border-top:1px solid var(--border-subtle);padding-top:10px;margin-top:auto;display:flex;justify-content:flex-end">
           <a class="pill pri" href="https://fikrettozak.com/en/case-studies/golden-visa-consultancy-crm/" target="_blank" style="text-decoration:none;font-size:13px;padding:7px 13px">Читать кейс →</a>
         </div>
       </div>
 
-      <div class="card l2" style="padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;gap:14px;align-items:flex-start">
-          <span class="tile s48 t-ter"><svg><use href="#i-card"/></svg></span>
+          <span class="tile s28 t-ter"><svg><use href="#i-card"/></svg></span>
           <div style="flex:1;min-width:0">
-            <p style="margin:0;font-size:17.5px;font-weight:800;line-height:1.25">1Capital — финтех в App Store</p>
+            <p style="margin:0;font-size:16.5px;font-weight:800;line-height:1.25">1Capital — финтех в App Store</p>
             <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-muted)">Непрограммист, собрал сам за год ежедневной работы</p>
           </div>
         </div>
-        <p style="margin:0;font-size:14px;line-height:1.5;color:var(--on-surface-variant)">Приложение считает путь к финансовой свободе, с iCloud-синхронизацией и реальными пользователями. Честно — про баги и тормоза у живых людей.</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.45;color:var(--on-surface-variant)">Приложение считает путь к финансовой свободе, с iCloud-синхронизацией и реальными пользователями. Честно — про ошибки и замедления, с которыми сталкиваются пользователи.</p>
         <div style="border-top:1px solid var(--border-subtle);padding-top:10px;margin-top:auto;display:flex;justify-content:flex-end">
           <a class="pill pri" href="https://vc.ru/money/3053696-kak-ya-sozdal-finteh-prilozhenie-bez-navykov-programmirovaniya" target="_blank" style="text-decoration:none;font-size:13px;padding:7px 13px">Статья на vc.ru →</a>
         </div>
       </div>
 
-      <div class="card l2" style="padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div class="card l2" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;gap:14px;align-items:flex-start">
-          <span class="tile s48"><svg><use href="#i-book"/></svg></span>
+          <span class="tile s28"><svg><use href="#i-book"/></svg></span>
           <div style="flex:1;min-width:0">
-            <p style="margin:0;font-size:17.5px;font-weight:800;line-height:1.25">Vocabulario — приложение в Google Play за $25</p>
+            <p style="margin:0;font-size:16.5px;font-weight:800;line-height:1.25">Vocabulario — приложение в Google Play</p>
             <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-muted)">Финансист с 25-летним стажем, ноль кода</p>
           </div>
         </div>
-        <p style="margin:0;font-size:14px;line-height:1.5;color:var(--on-surface-variant)">Тренажёр испанского: больше 4 000 слов от A1 до B2, реклама и платное отключение рекламы. Два месяца от «не знаю, что такое GitHub».</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.45;color:var(--on-surface-variant)">Тренажёр испанского: больше 4 000 слов от A1 до B2, реклама и платное отключение рекламы. За два месяца прошёл путь от «не знаю, что такое GitHub» до опубликованного приложения. Живые затраты — $25 на аккаунт разработчика Google Play.</p>
         <div style="border-top:1px solid var(--border-subtle);padding-top:10px;margin-top:auto;display:flex;justify-content:flex-end">
           <a class="pill pri" href="https://vc.ru/life/3291541-kak-finansist-sozdal-prilozhenie-dlya-izucheniya-ispanskogo" target="_blank" style="text-decoration:none;font-size:13px;padding:7px 13px">Статья на vc.ru →</a>
         </div>
